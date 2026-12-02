@@ -119,10 +119,12 @@ export default function ImportTranscriptOption() {
         tabIndex={-1}
         className="sr-only"
         onChange={(e) => {
-          const files = e.target.files;
+          // Snapshot the File before clearing: in Chrome, input.files is a
+          // live view of the input, so reading files[0] after e.target.value =
+          // "" yields undefined and the selection is silently dropped.
+          const file = e.target.files?.[0] ?? null;
           e.target.value = "";
           void (async () => {
-            const file = files?.[0];
             const menu = menuRef.current;
             const gen = ++pickGenRef.current; // invalidate focus-cancel timer
             if (!file) {

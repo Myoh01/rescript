@@ -223,8 +223,7 @@ export default function TranscriptPanel() {
 
   const deletedCount = useMemo(() => cutOutIds.size, [cutOutIds]);
   const handleImportTranscript = useCallback(
-    async (files: FileList | null) => {
-      const file = files?.[0];
+    async (file: File | null) => {
       if (!file) return;
       if (!isTranscriptFile(file)) {
         alert(t("transcript.invalidFile"));
@@ -391,9 +390,12 @@ export default function TranscriptPanel() {
                   // Keep in the layout tree — display:none can block the OS picker.
                   className="sr-only"
                   onChange={(e) => {
-                    const files = e.target.files;
+                    // Snapshot the File before clearing: in Chrome, input.files
+                    // is a live view of the input, so the captured list is
+                    // empty once the value is reset.
+                    const file = e.target.files?.[0] ?? null;
                     e.target.value = "";
-                    void handleImportTranscript(files);
+                    void handleImportTranscript(file);
                   }}
                 />
               </label>
