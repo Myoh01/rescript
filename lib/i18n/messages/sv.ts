@@ -171,6 +171,9 @@ export const sv: Record<MessageKey, string> = {
   "export.timelineTitle": "Exportera en NLE- / DAW-sekvens (Resolve, Premiere, Final Cut, Pro Tools, Reaper, Blender)",
   "export.nle": "Format",
   "export.frameRate": "Bildfrekvens",
+  "export.timelineGaps": "Preserve original timecodes",
+  "export.timelineGapsHelp":
+    "Clips start at their own timecode with gaps where you cut, instead of sitting back-to-back.",
   "export.timelineHelp": "Sekvensen refererar till originalmediet via filnamn – länka om i redigeringsprogrammet efter import.",
   "export.timelineHelpAaf": "Pro Tools / Logic AAF (endast metadata).",
   "export.timelineHelpFcpx": "Final Cut Pro FCPXML.",

@@ -424,7 +424,9 @@ export default function ExportDialog() {
         kind: "timeline",
         format: timelineFormat,
         preserveTimecodes: timelineGaps,
-        sourceFrameRate,
+        ...(sourceFrameRate
+          ? { sourceFrameRate: `${sourceFrameRate.num}/${sourceFrameRate.den}` }
+          : {}),
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : en["error.timelineExport"]);

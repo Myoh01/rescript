@@ -188,6 +188,9 @@ export const it: Record<MessageKey, string> = {
     "Esporta una sequenza NLE / DAW (Resolve, Premiere, Final Cut, Pro Tools, Reaper, Blender)",
   "export.nle": "Formato",
   "export.frameRate": "Frame rate",
+  "export.timelineGaps": "Preserve original timecodes",
+  "export.timelineGapsHelp":
+    "Clips start at their own timecode with gaps where you cut, instead of sitting back-to-back.",
   "export.timelineHelp":
     "La sequenza fa riferimento al file multimediale originale tramite il nome del file — ricollegalo nel NLE dopo l'importazione.",
   "export.timelineHelpAaf": "AAF di Pro Tools / Logic (solo metadati).",

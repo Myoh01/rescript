@@ -70,7 +70,7 @@ export const TIMELINE_FORMATS: {
     supportsGaps: false,
   },
   // Uses the source's own frame rate; the dialog asks only if it's unknown.
-  { value: "blender", label: "Blender", ext: "blend", needsFrameRate: false },
+  { value: "blender", label: "Blender", ext: "blend", needsFrameRate: false, supportsGaps: false },
 ];
 
 export interface TimelineExportOptions {
