@@ -389,7 +389,7 @@ async function ensureInput(ffmpeg: FFmpeg, file: File): Promise<string> {
 export async function extractAudio(file: File): Promise<Float32Array | null> {
   // Prefer the multi-threaded core for decode speed; getFFmpeg falls back to
   // the growable single-threaded build if the 1 GiB shared heap won't allocate.
-  const ffmpeg = await getFFmpeg("mt");
+  const ffmpeg = await getFFmpeg("st");
   const input = await ensureInput(ffmpeg, file);
   const out = "audio.pcm";
   let sawAudioStream = false;
